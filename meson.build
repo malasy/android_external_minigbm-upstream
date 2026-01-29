@@ -3,7 +3,7 @@ project(
     ['c', 'cpp'],
     license : 'BSD?',
     meson_version : '>= 0.56',
-    default_options : ['buildtype=debugoptimized', 'b_ndebug=if-release', 'c_std=c11', 'cpp_std=c++17', 'cpp_rtti=false']
+    default_options : ['buildtype=debugoptimized', 'b_ndebug=true', 'c_std=c11', 'cpp_std=c++17', 'cpp_rtti=false']
 )
 
 inc_include = [include_directories('.')]
