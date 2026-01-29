@@ -48,8 +48,14 @@ extern "C" {
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 
+#ifndef EMBEDDED_GBM_WRAPPER
 #define GBM_WRAPPER_NAME "libgbm_mesa_wrapper.so"
 #define GBM_GET_OPS_SYMBOL "get_gbm_ops"
+#else
+extern "C" {
+struct gbm_ops *get_gbm_ops();
+}
+#endif
 
 void gbm_mesa_resolve_format_and_use_flags(struct driver *drv, uint32_t format, uint64_t use_flags,
 					   uint32_t *out_format, uint64_t *out_use_flags)
@@ -271,6 +277,7 @@ static std::shared_ptr<GbmMesaDriver> gbm_mesa_get_or_init_driver(struct driver 
 			return nullptr;
 		}
 
+#ifndef EMBEDDED_GBM_WRAPPER
 		gbm_mesa_drv->dl_handle = dlopen(GBM_WRAPPER_NAME, RTLD_NOW);
 		if (gbm_mesa_drv->dl_handle == nullptr) {
 			drv_loge("%s", dlerror());
@@ -284,6 +291,7 @@ static std::shared_ptr<GbmMesaDriver> gbm_mesa_get_or_init_driver(struct driver 
 			drv_loge("Unable to find '%s' symbol", GBM_GET_OPS_SYMBOL);
 			return nullptr;
 		}
+#endif
 
 		gbm_mesa_drv->wrapper = get_gbm_ops();
 		if (gbm_mesa_drv->wrapper == nullptr) {
@@ -354,9 +362,9 @@ int gbm_mesa_bo_create(struct bo *bo, uint32_t width, uint32_t height, uint32_t 
 		.width = width,
 		.height = height,
 		.drm_format = wr->get_gbm_format(format) ? format : 0,
+		.use_scanout = (use_flags & BO_USE_SCANOUT) != 0,
 		.force_linear = (use_flags & BO_USE_SW_MASK) != 0,
 		.needs_map_stride = (use_flags & BO_USE_SW_MASK) != 0,
-		.use_scanout = (use_flags & BO_USE_SCANOUT) != 0,
 	};
 
 	/* Alignment for RPI4 CSI camera. Since we do not care about other cameras, keep this

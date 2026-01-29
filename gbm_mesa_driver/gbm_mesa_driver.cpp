@@ -23,7 +23,7 @@
 extern "C" {
 #endif
 
-struct backend gbm_mesa_backend = {
+struct backend backend_gbm_mesa = {
 	.name = "gbm_mesa",
 	.init = gbm_mesa_driver_init,
 	.close = gbm_mesa_driver_close,
@@ -36,11 +36,6 @@ struct backend gbm_mesa_backend = {
 	.bo_get_map_stride = gbm_mesa_bo_get_map_stride,
 	.resolve_format_and_use_flags = gbm_mesa_resolve_format_and_use_flags,
 };
-
-struct backend *init_external_backend()
-{
-	return &gbm_mesa_backend;
-}
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-struct backend dmabuf_backend = {
+struct backend backend_dmabuf_heap = {
 	.name = "dmabuf",
 	.init = dmabuf_driver_init,
 	.close = dmabuf_driver_close,
@@ -20,11 +20,6 @@ struct backend dmabuf_backend = {
 	.bo_get_plane_fd = dmabuf_bo_get_plane_fd,
 	.resolve_format_and_use_flags = dmabuf_resolve_format_and_use_flags,
 };
-
-struct backend *init_external_backend(int *fd)
-{
-	return &dmabuf_backend;
-}
 
 #ifdef __cplusplus
 }
