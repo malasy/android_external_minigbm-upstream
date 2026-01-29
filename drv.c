@@ -124,12 +124,12 @@ struct driver *drv_create(int fd)
 	drv->compression = (minigbm_debug == NULL) || (strcmp(minigbm_debug, "nocompression") != 0);
 
 #ifdef DRV_GBM_MESA
-	if (fd == -2) {
+	if (fd == DRV_GBM_MESA_DRIVER) {
 		drv->backend = &backend_gbm_mesa;
 	} else
 #endif
 #ifdef DRV_DMABUF_HEAP
-	    if (fd == -3) {
+	    if (fd == DRV_DMAHEAPS_DRIVER) {
 		drv->backend = &backend_dmabuf_heap;
 	} else
 #endif
